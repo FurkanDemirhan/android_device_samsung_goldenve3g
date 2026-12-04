@@ -64,10 +64,11 @@ BOARD_WLAN_DEVICE := mrvl
 WIFI_DRIVER_MODULE_PATH := "/system/lib/modules/sd8xxx.ko"
 WIFI_DRIVER_MODULE_NAME := "sd8xxx"
 WIFI_DRIVER_MODULE_ARG := "drv_mode=5 cfg80211_wext=12 sta_name=wlan wfd_name=p2p"
-WIFI_DRIVER_FW_PATH_PARAM := "/proc/mwlan/config"
-WIFI_DRIVER_FW_PATH_STA := "/system/etc/firmware/mrvl/sd8787_uapsta.bin"
-WIFI_DRIVER_FW_PATH_AP := "/system/etc/firmware/mrvl/sd8787_uapsta.bin"
-WIFI_DRIVER_FW_PATH_P2P := "/system/etc/firmware/mrvl/sd8787_uapsta.bin"
+# Marvell sd8xxx uses /proc/mwlan/config for driver commands, not a firmware path string
+#WIFI_DRIVER_FW_PATH_PARAM := "/proc/mwlan/config"
+#WIFI_DRIVER_FW_PATH_STA := "/system/etc/firmware/mrvl/sd8787_uapsta.bin"
+#WIFI_DRIVER_FW_PATH_AP := "/system/etc/firmware/mrvl/sd8787_uapsta.bin"
+#WIFI_DRIVER_FW_PATH_P2P := "/system/etc/firmware/mrvl/sd8787_uapsta.bin"
 CONFIG_CTRL_IFACE := true
 
 # Graphics
