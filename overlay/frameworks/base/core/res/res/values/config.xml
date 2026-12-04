@@ -92,4 +92,21 @@
 
     <!-- If this is true, the screen will fade off. -->
     <bool name="config_animateScreenLights">false</bool>
+
+    <!-- Vibrator patterns tuned for GT-I8200Q ERM motor spin-up latency -->
+    <integer-array name="config_longPressVibePattern">
+        <item>0</item>
+        <item>30</item>
+        <item>20</item>
+        <item>40</item>
+    </integer-array>
+    <integer-array name="config_virtualKeyVibePattern">
+        <item>0</item>
+        <item>25</item>
+        <item>20</item>
+        <item>40</item>
+    </integer-array>
+    <integer-array name="config_keyboardTapVibePattern">
+        <item>60</item>
+    </integer-array>
 </resources>
