@@ -128,4 +128,6 @@ PRODUCT_PACKAGES += \
 
 # Product specific Packages
 PRODUCT_PACKAGES += \
+    e2fsck \
+    libbt-vendor \
     libwpa_client
