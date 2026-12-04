@@ -56,7 +56,7 @@ on init
     chmod 0664 /sys/class/sec/tsp/cmd
 
     # Camera
-    chown system system /sys/class/camera/rear/rear_flash
+    chown media camera /sys/class/camera/rear/rear_flash
     chown system system /sys/class/camera/front/front_type
     chown system system /sys/class/camera/rear/rear_type
 
