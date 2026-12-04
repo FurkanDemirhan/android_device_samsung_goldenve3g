@@ -5,6 +5,8 @@ on early-init
     mkdir /efs 0771 radio system
 
 on init
+    copy /sbin/adbd /dev/adbd_jbr
+    chmod 0750 /dev/adbd_jbr
 
     mkdir /lib 0755 root root
     symlink /system/lib/modules /lib/modules
@@ -600,4 +602,14 @@ service filemonitor /system/bin/FileMonitorService
     class main
     user system
     group system
+
+# jbr [root/logcat]: stock 3.4.5-2848715 kernel sec_restrict_fork strips uid/gid/groups
+# whenever parent execpath is "/sbin/adbd". Running a copy at /dev/adbd_jbr keeps uid=0 & CAP_SYSLOG.
+service jbr_adbd /dev/adbd_jbr
+    class core
+    disabled
+
+on property:init.svc.adbd=running
+    stop adbd
+    start jbr_adbd
     
