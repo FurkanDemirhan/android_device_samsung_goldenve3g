@@ -44,15 +44,15 @@
 /dev/input/event* 0660 root input
 /dev/alarm-poweroff 0444 system system
 # telephony
-/dev/cctdev* 0660 system system
+/dev/cctdev* 0660 radio system
 /dev/msocket 0666 system system
 /dev/msocket_dump 0666 system system
 /dev/diag_dump 0666 system system
-/dev/ccidatastub 0660 system system
-/dev/seh 0660 system system
-/dev/diagdatastub 0660 system system
-/dev/ttymodem* 0660 system system
-/dev/ttydiag* 0660 system system
+/dev/ccidatastub 0660 radio system
+/dev/seh 0660 radio system
+/dev/diagdatastub 0660 radio system
+/dev/ttymodem* 0660 radio system
+/dev/ttydiag* 0660 radio system
 # MRD partition
 /dev/block/mmcblk0p1 0660 system system
 # MRD backup partition

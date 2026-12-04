@@ -1,5 +1,5 @@
 #system prop 
 ro.config.used_hw_vsync=0
-persist.hwc.gc.disable=1
+#persist.hwc.gc.disable=1
 ro.lcd_brightness=170
 ro.lcd_min_brightness=30

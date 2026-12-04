@@ -15,7 +15,7 @@ TARGET_NO_RADIOIMAGE := true
 TARGET_BOOTLOADER_BOARD_NAME := PXA986
 
 # Flags
-COMMON_GLOBAL_CFLAGS += -DNO_RGBX_8888
+COMMON_GLOBAL_CFLAGS += -DNO_RGBX_8888 -DMRVL_HARDWARE
 TARGET_GLOBAL_CFLAGS += -mtune=cortex-a9 -mfpu=neon -mfloat-abi=softfp
 TARGET_GLOBAL_CPPFLAGS += -mtune=cortex-a9 -mfpu=neon -mfloat-abi=softfp
 
@@ -61,9 +61,11 @@ BOARD_WPA_SUPPLICANT_PRIVATE_LIB := lib_driver_cmd_qcwcn
 BOARD_HOSTAPD_DRIVER := NL80211
 BOARD_HOSTAPD_PRIVATE_LIB := lib_driver_cmd_qcwcn
 BOARD_WLAN_DEVICE := mrvl
-WIFI_DRIVER_MODULE_PATH := "/system/lib/modules/sd8xxx.ko"
-WIFI_DRIVER_MODULE_NAME := "sd8xxx"
-WIFI_DRIVER_MODULE_ARG := "drv_mode=5 cfg80211_wext=12 sta_name=wlan wfd_name=p2p"
+# sd8xxx.ko is loaded at boot by init.pxa988.rc with rfkill0 unblocked;
+# keep WIFI_DRIVER_MODULE_PATH unset so wifi_load_driver sets wlan.driver.status=ok without insmod/rmmod EPERM.
+#WIFI_DRIVER_MODULE_PATH := "/system/lib/modules/sd8xxx.ko"
+#WIFI_DRIVER_MODULE_NAME := "sd8xxx"
+#WIFI_DRIVER_MODULE_ARG := "drv_mode=5 cfg80211_wext=12 sta_name=wlan wfd_name=p2p"
 # Marvell sd8xxx uses /proc/mwlan/config for driver commands, not a firmware path string
 #WIFI_DRIVER_FW_PATH_PARAM := "/proc/mwlan/config"
 #WIFI_DRIVER_FW_PATH_STA := "/system/etc/firmware/mrvl/sd8787_uapsta.bin"
