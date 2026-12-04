@@ -16,6 +16,7 @@
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, device/samsung/goldenve3g/goldenve3g.mk)
+$(call inherit-product, vendor/jbr/apps/jbr-apps.mk)
 
 PRODUCT_NAME := jbr_goldenve3g
 PRODUCT_DEVICE := goldenve3g
