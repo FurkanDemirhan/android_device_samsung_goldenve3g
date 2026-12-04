@@ -274,6 +274,9 @@ on post-fs-data
     # marvell_dut
     insmod /system/lib/modules/mlan.ko
     insmod /system/lib/modules/sd8xxx.ko drv_mode=5 cfg80211_wext=12 sta_name=wlan wfd_name=p2p
+    write /sys/class/rfkill/rfkill0/state 1
+    chown system wifi /proc/mwlan/config
+    chmod 0660 /proc/mwlan/config
     insmod /system/lib/modules/mbt8xxx.ko
 
 # MTP permission
