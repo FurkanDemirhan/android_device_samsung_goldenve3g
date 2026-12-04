@@ -1,0 +1,2 @@
+# External SD Card for GT-I8200Q (AOSP 4.2.2 vold v1)
+dev_mount sdcard1 /storage/sdcard1 auto /devices/platform/sdhci-pxav3.0/mmc_host/mmc1

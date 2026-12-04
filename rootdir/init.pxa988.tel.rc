@@ -12,9 +12,6 @@ on fs
     # create directory for NVM data, and mount nvm partition on it
     mkdir /NVM 0744 system system
 
-    # for e2fsck bad block of /NVM partition before mount
-    check_fs /dev/block/mmcblk0p12 ext4
-
     mount ext4 /dev/block/mmcblk0p12 /NVM nosuid nodev nodelalloc,noauto_da_alloc
     chown system system /NVM
     chmod 0775 /NVM
@@ -90,7 +87,7 @@ service vcm /system/bin/vcm
     oneshot
     group system
 
-service marvelltel /system/bin/tel_launch_lt02.sh
+service marvelltel /system/bin/tel_launch.sh
     class core
     oneshot
     group system

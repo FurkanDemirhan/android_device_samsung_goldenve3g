@@ -15,4 +15,4 @@
 #
 
 PRODUCT_MAKEFILES := \
-$(LOCAL_DIR)/full_goldenve3g.mk
+    $(LOCAL_DIR)/jbr_goldenve3g.mk

@@ -13,6 +13,10 @@
 /dev/v4l-subdev1 0660 root camera
 /dev/v4l-subdev2 0660 root camera
 /dev/v4l-subdev3 0660 root camera
+/dev/v4l-subdev4 0660 root camera
+/dev/v4l-subdev5 0660 root camera
+/dev/v4l-subdev6 0660 root camera
+/dev/v4l-subdev7 0660 root camera
 /dev/cctdatadev0 0640 system system
 /dev/cctdatadev1 0660 radio bluetooth
 /dev/cidatatty* 0640 radio radio
@@ -26,7 +30,7 @@
 /dev/pmem_wc 0660 system camera
 /dev/ion 0666 system graphics
 /dev/cnm 0660 media media
-/dev/uio0 0660 media media
+/dev/uio0 0666 media media
 /dev/rfkill 0660 system wifi
 /dev/video1 0660 system system
 /dev/geu 0660 media system
@@ -38,12 +42,12 @@
 /sys/devices/virtual/input/input*   wake      0220  root   input
 /sys/devices/virtual/input/input*   position  0660  root   input
 /dev/input/event* 0660 root input
-/dev/alarm-poweroff 0440 system system
+/dev/alarm-poweroff 0444 system system
 # telephony
 /dev/cctdev* 0660 system system
-/dev/msocket 0660 system system
-/dev/msocket_dump 0660 system system
-/dev/diag_dump 0660 system system
+/dev/msocket 0666 system system
+/dev/msocket_dump 0666 system system
+/dev/diag_dump 0666 system system
 /dev/ccidatastub 0660 system system
 /dev/seh 0660 system system
 /dev/diagdatastub 0660 system system
@@ -63,7 +67,9 @@
 /dev/timerirq 0660 system system
 
 # bluetooth
-/dev/mbtchar* 0660 system net_bt_stack
+/dev/mbtchar* 0660 system bluetooth
+# FMRadio
+/dev/mfmchar* 0660 system system
 
 # gpu customize frequency
 /sys/devices/platform/galcore/gpu/gpu0/gpufreq userspace/customize_rate 0644 system root
@@ -88,4 +94,6 @@
 # For Datarouter
 /dev/dun 0660 system system
 /dev/ttyGS* 0660 system system
+
+/dev/block/mmcblk0p8 0660 system system
 

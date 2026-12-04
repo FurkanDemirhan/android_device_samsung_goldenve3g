@@ -10,14 +10,11 @@ on init
     mkdir /NVM 0775 system system
     
     setprop ro.board.platform mrvl
-     chmod 0701 /mnt/media_rw
     mkdir /mnt/shell/emulated 0700 shell shell
     mkdir /storage 0550 system sdcard_r
     mkdir /storage/emulated 0555 root root
     mkdir /storage/sdcard1 0775 system system
     mkdir /storage/usbdisk0 0775 system system
-    mkdir /mnt/media_rw/sdcard1 0775 system system
-    mkdir /mnt/media_rw/usbdisk0 0775 system system
 
     export EXTERNAL_STORAGE /storage/emulated/legacy
     export SECONDARY_STORAGE /storage/sdcard1:/storage/usbdisk0
@@ -78,8 +75,8 @@ on init
     # for sd8xxx wifi and bluetooth power
     chown system system /sys/class/rfkill/rfkill0/state
     chown system system /sys/class/rfkill/rfkill1/state
-    chmod 0660 sys/class/rfkill/rfkill0/state
-    chmod 0660 sys/class/rfkill/rfkill1/state
+    chmod 0660 /sys/class/rfkill/rfkill0/state
+    chmod 0660 /sys/class/rfkill/rfkill1/state
 
     #cpu
     chown system system /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
@@ -229,12 +226,16 @@ on post-fs
     chown radio system /efs
     chmod 0771 /efs
     
-    symlink /dev/block/mmcblk0p7 /dev/block/param
-
 on post-fs-data
     # we will remap this as /mnt/sdcard with the sdcard fuse tool
     mkdir /data/media 0770 media_rw media_rw
     chown media_rw media_rw /data/media
+    # GPS data directories
+    mkdir /data/system/gps 0755 system system
+    mkdir /data/system/gps/mrvlgps 0755 system system
+    mkdir /data/system/gps/mrvlgps/rxn 0755 system system
+    mkdir /data/system/gps/mrvlgps/rxn/RXN 0755 system system
+    chown system system /proc/driver/gps
     # Set indication (checked by vold) that we have finished this action
     setprop vold.post_fs_data_done 1
     setprop wifi.interface wlan0
@@ -360,8 +361,8 @@ on boot
     chmod 0660 /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq
 
 # Permissions for bluetooth
-    setprop ro.bt.bdaddr_path "/efs/bluetooth/bt_addr"   
-    chown bluetooth bluetooth ro.bt.bdaddr_path 
+    setprop ro.bt.bdaddr_path "/efs/bluetooth/bt_addr"
+    chown bluetooth bluetooth /efs/bluetooth/bt_addr
 
 # Audio (Earjack) KSND
     chown system radio /sys/class/audio/earjack/select_jack
@@ -370,7 +371,7 @@ on boot
     chown media system /sys/class/audio/earjack/reselect_jack
 
 #SENSOR
-accelerometer/gyro
+# accelerometer/gyro
     chown system radio /dev/mpu6500
     chmod 0664 /dev/mpu6500
     chown system radio /sys/class/sensor_event/symlink/mpu6k_input/acc_delay
@@ -489,16 +490,6 @@ accelerometer/gyro
     chown system system /dev/ttyGS2
     chown system system /dev/ttyGS3
 
-service stupdate /system/bin/STUpdateTool_V4_4R -s
-    class main
-    user nfc
-    disabled
-    oneshot
-
-on property:nfc.st.update=1
-    start stupdate
-
-
 # for bluetooth rf test.
 service bt_dut_cmd /system/bin/mrvl_dut.sh
      class main
@@ -598,30 +589,10 @@ service mwirelessd /system/bin/MarvellWirelessDaemon
 # create virtual SD card at /mnt/sdcard, based on the /data/media directory
 # daemon will drop to user/group system/media_rw after initializing
 # underlying files in /data/media will be created with user and group media_rw (1023)
-service sdcard /system/bin/sdcard -u 1023 -g 1023 -l /data/media /mnt/shell/emulated
+service sdcard /system/bin/sdcard /data/media /mnt/shell/emulated 1023 1023
     class late_start
-    oneshot
-
-service fuse_sdcard0 /system/bin/sdcard -u 1023 -g 1023 -d /mnt/media_rw/sdcard0 /storage/sdcard0
-    class late_start
-    disabled
-
-service fuse_sdcard1 /system/bin/sdcard -u 1023 -g 1023 -d /mnt/media_rw/sdcard1 /storage/sdcard1
-    class late_start
-    disabled
 
 service filemonitor /system/bin/FileMonitorService
-    class main
-    user system
-    group system
-
-service setup_fs /system/bin/setup_fs /dev/block/mmcblk0p14 /dev/block/mmcblk0p12
-    class main
-    user root
-    group root
-    oneshot
-
-service sensord /system/bin/sensord
     class main
     user system
     group system
