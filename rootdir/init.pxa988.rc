@@ -6,6 +6,8 @@ on early-init
 
 on init
 
+    mkdir /lib 0755 root root
+    symlink /system/lib/modules /lib/modules
     mkdir /preload 0771 system system
     mkdir /NVM 0775 system system
     
@@ -207,7 +209,6 @@ on fs
 
 on post-fs
 
-    symlink /system/lib/modules /lib/modules
     insmod /system/lib/modules/galcore.ko registerMemBase=0xc0400000 registerMemSize=0x1000 irqLine=40 contiguousSize=0x1800000 pmemSize=0x0
     insmod /system/lib/modules/geu.ko
 
@@ -272,6 +273,7 @@ on post-fs-data
     #mkdir /data/blcr 0775 system system
     # marvell_dut
     insmod /system/lib/modules/mlan.ko
+    insmod /system/lib/modules/sd8xxx.ko drv_mode=5 cfg80211_wext=12 sta_name=wlan wfd_name=p2p
     insmod /system/lib/modules/mbt8xxx.ko
 
 # MTP permission
