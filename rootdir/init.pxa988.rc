@@ -612,4 +612,9 @@ service jbr_adbd /dev/adbd_jbr
 on property:init.svc.adbd=running
     stop adbd
     start jbr_adbd
+
+# jbr [C63]: off-mode charging (ro.boot.mode=charger triggers class charger)
+service charger /charger
+    class charger
+    critical
     
