@@ -614,6 +614,10 @@ on property:init.svc.adbd=running
     start jbr_adbd
 
 # jbr [C63]: off-mode charging (ro.boot.mode=charger triggers class charger)
+# Initialize s6e63m0 smart-dimming gamma table before /charger calls gr_fb_blank(true/false)
+on charger
+    write /sys/class/backlight/panel/brightness 150
+
 service charger /charger
     class charger
     critical

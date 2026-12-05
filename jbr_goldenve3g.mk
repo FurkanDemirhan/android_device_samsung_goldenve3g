@@ -26,6 +26,8 @@ PRODUCT_MODEL := GT-I8200Q
 
 # AC1 (docs/04): accept apps whose minSdkVersion is up to 29 although SDK_INT stays 17.
 PRODUCT_PROPERTY_OVERRIDES += ro.jbr.compat.maxminsdk=29
+# C64: grant largeHeap (192m) to apps whose Room/Compose DB queries OOM at 96m
+PRODUCT_PROPERTY_OVERRIDES += ro.jbr.largeheap_packages=org.fdroid.fdroid
 
 # Dalvik heap for a 1 GB device (docs/08)
 PRODUCT_PROPERTY_OVERRIDES += \
