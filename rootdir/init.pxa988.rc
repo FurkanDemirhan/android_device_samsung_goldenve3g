@@ -622,6 +622,25 @@ on property:persist.sys.jbr_adb_tcp=0
     setprop service.adb.tcp.port 0
     restart jbr_adbd
 
+# jbr [C108]: SD8787 Wi-Fi screen-off/screen-on power management (pscfg + MEF + multicast)
+service jbr_wifi_ps_on /system/bin/sh /system/etc/wifi/jbr_wifi_pm.sh 1
+    class main
+    disabled
+    oneshot
+
+service jbr_wifi_ps_off /system/bin/sh /system/etc/wifi/jbr_wifi_pm.sh 0
+    class main
+    disabled
+    oneshot
+
+on property:sys.jbr_wifi_ps=1
+    stop jbr_wifi_ps_off
+    start jbr_wifi_ps_on
+
+on property:sys.jbr_wifi_ps=0
+    stop jbr_wifi_ps_on
+    start jbr_wifi_ps_off
+
 # jbr [C63]: off-mode charging (ro.boot.mode=charger triggers class charger)
 # Initialize s6e63m0 smart-dimming gamma table before /charger calls gr_fb_blank(true/false)
 on charger

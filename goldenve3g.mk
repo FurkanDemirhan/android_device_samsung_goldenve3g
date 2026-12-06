@@ -118,7 +118,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 # WI-FI
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/wpa_supplicant.conf:system/etc/wifi/wpa_supplicant.conf
+    $(LOCAL_PATH)/configs/wpa_supplicant.conf:system/etc/wifi/wpa_supplicant.conf \
+    $(LOCAL_PATH)/configs/wifi/mef.conf:system/etc/wifi/mef.conf \
+    $(LOCAL_PATH)/configs/wifi/mef_off.conf:system/etc/wifi/mef_off.conf \
+    $(LOCAL_PATH)/configs/wifi/jbr_wifi_pm.sh:system/etc/wifi/jbr_wifi_pm.sh
 
 PRODUCT_PROPERTY_OVERRIDES += \
     wifi.interface=wlan0 \
