@@ -362,6 +362,12 @@ on boot
     chown system system /sys/power/sysoff
     chmod 0660 /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq
 
+    # jbr [C104] (PW1 P0): avoid kernel boot default userspace@1248MHz
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor ondemand
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor interactive
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq 312000
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq 1248000
+
 # Permissions for bluetooth
     setprop ro.bt.bdaddr_path "/efs/bluetooth/bt_addr"
     chown bluetooth bluetooth /efs/bluetooth/bt_addr
