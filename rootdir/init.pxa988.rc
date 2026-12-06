@@ -271,16 +271,9 @@ on post-fs-data
     chown wifi wifi /data/misc/wifi/wpa_supplicant.conf
 
 
-    # for blcr
-    #mkdir /data/blcr 0775 system system
-    # marvell_dut
-    insmod /system/lib/modules/mlan.ko
-    insmod /system/lib/modules/sd8xxx.ko drv_mode=5 cfg80211_wext=12 sta_name=wlan wfd_name=p2p
-    write /sys/class/rfkill/rfkill0/state 1
-    setprop wlan.driver.status ok
-    chown system wifi /proc/mwlan/config
-    chmod 0660 /proc/mwlan/config
-    insmod /system/lib/modules/mbt8xxx.ko
+    # Wi-Fi/BT kernel modules (mlan/sd8xxx/mbt8xxx) are loaded on demand by
+    # MarvellWirelessDaemon via libMarvellWireless.so (C71) so wifi_on/bt_on
+    # tracking and rfkill coexistence stay synchronized.
 
 # MTP permission
 	chmod 0660 /dev/usb_mtp_gadget
