@@ -107,6 +107,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     com.android.future.usb.accessory
 
+# Emoji 18.0 sprite atlas
+PRODUCT_COPY_FILES += \
+    vendor/jbr/fonts/emoji18.bin:system/fonts/emoji18.bin
+
 # Graphics
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.opengles.version=131072 \
