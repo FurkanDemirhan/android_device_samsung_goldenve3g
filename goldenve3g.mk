@@ -26,9 +26,10 @@ PRODUCT_AAPT_CONFIG := normal hdpi
 PRODUCT_AAPT_PREF_CONFIG := hdpi
 PRODUCT_LOCALES += hdpi
 
-# System Properties for USB
+# System Properties for USB & Secure ADB
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
-    persist.sys.usb.config=mtp
+    persist.sys.usb.config=mtp \
+    ro.adb.secure=1
 
 # Kernel (stock GT-I8200Q zImage)
 PRODUCT_COPY_FILES += \

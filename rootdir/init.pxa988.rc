@@ -600,11 +600,21 @@ service filemonitor /system/bin/FileMonitorService
 # whenever parent execpath is "/sbin/adbd". Running a copy at /dev/adbd_jbr keeps uid=0 & CAP_SYSLOG.
 service jbr_adbd /dev/adbd_jbr
     class core
+    socket adbd stream 660 system system
     disabled
 
 on property:init.svc.adbd=running
     stop adbd
     start jbr_adbd
+
+# jbr [C78]: ADB over network toggle (Settings > JB-Reborn > Developer)
+on property:persist.sys.jbr_adb_tcp=5555
+    setprop service.adb.tcp.port 5555
+    restart jbr_adbd
+
+on property:persist.sys.jbr_adb_tcp=0
+    setprop service.adb.tcp.port 0
+    restart jbr_adbd
 
 # jbr [C63]: off-mode charging (ro.boot.mode=charger triggers class charger)
 # Initialize s6e63m0 smart-dimming gamma table before /charger calls gr_fb_blank(true/false)
