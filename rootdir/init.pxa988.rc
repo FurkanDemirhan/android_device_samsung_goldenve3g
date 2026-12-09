@@ -368,6 +368,10 @@ on boot
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq 312000
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq 1248000
 
+    # jbr [zram]: tune VM for compressed swap on 1 GB RAM
+    write /proc/sys/vm/swappiness 100
+    write /proc/sys/vm/page-cluster 0
+
 # Permissions for bluetooth
     setprop ro.bt.bdaddr_path "/efs/bluetooth/bt_addr"
     chown bluetooth bluetooth /efs/bluetooth/bt_addr
@@ -649,4 +653,10 @@ on charger
 service charger /charger
     class charger
     critical
+
+service zram_setup /system/bin/zram_setup
+    class main
+    user root
+    group root
+    oneshot
     

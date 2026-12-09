@@ -14,10 +14,11 @@ TARGET_NO_BOOTLOADER := true
 TARGET_NO_RADIOIMAGE := true
 TARGET_BOOTLOADER_BOARD_NAME := PXA986
 
-# Flags
+# Flags (CPU: Cortex-A9 + NEON; Memory: merge constants + strip dead code/data sections)
 COMMON_GLOBAL_CFLAGS += -DNO_RGBX_8888 -DMRVL_HARDWARE
-TARGET_GLOBAL_CFLAGS += -mtune=cortex-a9 -mfpu=neon -mfloat-abi=softfp
-TARGET_GLOBAL_CPPFLAGS += -mtune=cortex-a9 -mfpu=neon -mfloat-abi=softfp
+TARGET_GLOBAL_CFLAGS += -mcpu=cortex-a9 -mtune=cortex-a9 -mfpu=neon -mfloat-abi=softfp -fmerge-all-constants
+TARGET_GLOBAL_CPPFLAGS += -mcpu=cortex-a9 -mtune=cortex-a9 -mfpu=neon -mfloat-abi=softfp -fmerge-all-constants
+TARGET_GLOBAL_LDFLAGS += -Wl,--gc-sections -Wl,-O1
 
 # Boot image (stock GT-I8200Q bootimg header; kernel copied via PRODUCT_COPY_FILES)
 BOARD_KERNEL_CMDLINE :=

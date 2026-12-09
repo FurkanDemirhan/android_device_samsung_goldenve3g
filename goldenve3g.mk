@@ -138,4 +138,5 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     e2fsck \
     libbt-vendor \
-    libwpa_client
+    libwpa_client \
+    zram_setup
