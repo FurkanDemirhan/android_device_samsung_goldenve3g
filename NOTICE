@@ -1,0 +1,3 @@
+Device tree for the Samsung GT-I8200 (goldenve3g) used by JB-Reborn.
+Based on zvihell/android_device_goldenve3g (files from upstream keep their upstream license/authorship, see git history).
+Our modifications are licensed under the Apache License 2.0 (see LICENSE). No proprietary vendor files are included.
