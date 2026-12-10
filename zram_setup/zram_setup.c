@@ -27,6 +27,7 @@
 #define ZRAM_DEV_PATH "/dev/block/zram0"
 #define RTCC_TRIGGER_PATH "/sys/class/kcompcache/rtcc_trigger"
 #define LMK_PARAMS "/sys/module/lowmemorykiller/parameters/"
+#define KSM_DIR "/sys/kernel/mm/ksm/"
 #define ZRAM_SIZE_BYTES (320ULL * 1024ULL * 1024ULL)
 #define PAGE_SZ 4096U
 
@@ -168,6 +169,15 @@ int main(void)
     write_str(LMK_PARAMS "min_interval", "20");
     write_str(LMK_PARAMS "nr_reclaim", "4096");
     write_str(LMK_PARAMS "min_reclaim", "1000000");
+
+    /* KSM (if the kernel has CONFIG_KSM): merge identical pages across app processes.
+     * 150 pages per batch every 500 ms = a few % of one core at most; tune later. */
+    if (access(KSM_DIR "run", F_OK) == 0) {
+        write_str(KSM_DIR "pages_to_scan", "150");
+        write_str(KSM_DIR "sleep_millisecs", "500");
+        write_str(KSM_DIR "merge_across_nodes", "1");
+        write_str(KSM_DIR "run", "1");
+    }
 
     for (;;) {
         long memfree = 0, swapfree = 0;
