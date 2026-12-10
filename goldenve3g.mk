@@ -140,3 +140,8 @@ PRODUCT_PACKAGES += \
     libbt-vendor \
     libwpa_client \
     zram_setup
+
+# Busybox (static ARM, built with external/busybox/Makefile.jbr) + applet symlinks
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilt/busybox:system/xbin/busybox \
+    $(LOCAL_PATH)/busybox_setup.sh:system/xbin/busybox_setup.sh
