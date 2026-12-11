@@ -35,6 +35,14 @@ PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/zImage:kernel
 
+# ART-track ramdisk compat: init.rc sets LD_PRELOAD /system/lib/libjbrdlext.so for
+# zygote (jbr [A31], comes from the aosp-art boot.img ramdisk). Without the
+# library every zygote start dies at execve and init restarts it forever
+# (boot loop at the boot animation, 2026-12-11). The Dalvik-track build does
+# not produce it, so ship the built ART-track library as a prebuilt.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilt/art/libjbrdlext.so:system/lib/libjbrdlext.so
+
 # Graphics config
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/gfx.cfg:system/etc/gfx.cfg
