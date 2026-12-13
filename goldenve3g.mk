@@ -35,14 +35,6 @@ PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/zImage:kernel
 
-# ART-track ramdisk compat: init.rc sets LD_PRELOAD /system/lib/libjbrdlext.so for
-# zygote (jbr [A31], comes from the aosp-art boot.img ramdisk). Without the
-# library every zygote start dies at execve and init restarts it forever
-# (boot loop at the boot animation, 2026-12-11). The Dalvik-track build does
-# not produce it, so ship the built ART-track library as a prebuilt.
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/prebuilt/art/libjbrdlext.so:system/lib/libjbrdlext.so
-
 # Graphics config
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/gfx.cfg:system/etc/gfx.cfg
@@ -147,9 +139,9 @@ PRODUCT_PACKAGES += \
     e2fsck \
     libbt-vendor \
     libwpa_client \
-    zram_setup
+    jbr_memtune
 
-# Busybox (static ARM, built with external/busybox/Makefile.jbr) + applet symlinks
+# Busybox (static ARM) for debugging; applet symlinks need the init.rc exec of busybox_setup.sh (ramdisk, not applied on the ART track): run /system/xbin/busybox_setup.sh by hand or use `busybox <applet>`
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/busybox:system/xbin/busybox \
     $(LOCAL_PATH)/busybox_setup.sh:system/xbin/busybox_setup.sh
