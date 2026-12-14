@@ -672,3 +672,16 @@ service jbr_memtune /system/bin/jbr_memtune
 # the property service starts AFTER post-fs-data in this init: dalvik heap properties must be set here, before the zygote (class_start main in `on boot`)
 on early-boot
     start jbr_heaptune
+
+# jbr [A82]: optional background re-dexopt of apps whose oat went stale (boot image change): `setprop persist.jbr.redexopt 1`
+service jbr_redexopt /system/bin/sh -c "sleep 180; exec /system/bin/pm redexopt"
+    class core
+    user root
+    oneshot
+    disabled
+
+on property:sys.boot_completed=1
+    setprop jbr.redexopt.go ${persist.jbr.redexopt}
+
+on property:jbr.redexopt.go=1
+    start jbr_redexopt
