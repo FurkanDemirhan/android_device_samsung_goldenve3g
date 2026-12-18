@@ -26,6 +26,8 @@ PRODUCT_MODEL := GT-I8200Q
 
 # AC1 (docs/04): accept apps whose minSdkVersion is up to 29 although SDK_INT stays 17.
 PRODUCT_PROPERTY_OVERRIDES += ro.jbr.compat.maxminsdk=29
+# A90-A94 profile-guided AOT: ART sampler + profile-guided recompile (ChatGPT oat 300 -> 95 MB, cold start -30%, ~1% CPU at the 2 ms sampling interval). Default ON for this 1 GB device; the property is the opt-out (setprop persist.jbr.profopt 0).
+PRODUCT_PROPERTY_OVERRIDES += persist.jbr.profopt=1
 # C64: grant largeHeap (192m) to apps whose Room/Compose DB queries OOM at 96m
 PRODUCT_PROPERTY_OVERRIDES += ro.jbr.largeheap_packages=org.fdroid.fdroid
 
